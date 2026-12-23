@@ -1,0 +1,10 @@
+{
+  "description": "A trusted hub for Nigerian chemical and allied-industry workers to access union services, find branches, report workplace issues, and follow news and resources.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

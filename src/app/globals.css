@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-inter), 'Inter', Arial, sans-serif;
+  --font-display: var(--font-space-grotesk), 'Space Grotesk', Arial, sans-serif;
+  --color-union: #007a3d;
+  --color-forest: #04281a;
+  --color-ink: #12261d;
+  --color-muted: #4d6057;
+  --color-paper: #f6f7f3;
+  --color-mist: #e7f1ea;
+  --color-rule: #dce5de;
+  --color-urgent: #c8312b;
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --shadow-card: 0 2px 6px #04281a08, 0 12px 22px #04281a0a;
+  --spacing-site: 1160px;
+  --text-caption: 0.75rem;
+  --text-label: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-card-title: 1.375rem;
+  --text-section-title: 2rem;
+  --text-page-title: 3rem;
+  --text-hero-title: 4.75rem;
+}
+
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [role='button'],
+    [role='tab']
+  ):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
