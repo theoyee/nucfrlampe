@@ -206,7 +206,9 @@ export default function AdminOverviewPage() {
             <div className="flex items-start gap-3 rounded-control border border-[#c78b1b]/30 bg-[#fef8eb] px-4 py-3 text-xs leading-5 text-[#754d00]">
               <FolderOpen className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
-                <p className="font-semibold">Cloudinary uploads not configured</p>
+                <p className="font-semibold">
+                  Cloudinary uploads not configured
+                </p>
                 <p>
                   Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and
                   CLOUDINARY_API_SECRET to enable direct media uploads. Existing
@@ -289,7 +291,8 @@ export default function AdminOverviewPage() {
                       {article.title}
                     </p>
                     <p className="mt-0.5 text-xs text-muted">
-                      {article.authorName} · {formatRelativeDate(article.updatedAt)}
+                      {article.authorName} ·{" "}
+                      {formatRelativeDate(article.updatedAt)}
                     </p>
                   </div>
                   <StatusBadge status={article.status} />
@@ -324,7 +327,8 @@ export default function AdminOverviewPage() {
                 <li key={log.id} className="px-5 py-3.5">
                   <p className="text-sm font-medium text-ink">{log.summary}</p>
                   <p className="mt-0.5 text-xs text-muted">
-                    {log.actorEmail || "System"} · {formatRelativeDate(log.createdAt)}
+                    {log.actorEmail || "System"} ·{" "}
+                    {formatRelativeDate(log.createdAt)}
                   </p>
                 </li>
               ))}
