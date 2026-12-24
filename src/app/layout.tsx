@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   icons: {
     icon: [
-      { url: "/favicon.png", type: "image/png" },
-      { url: "/favicon.jpg", type: "image/jpeg" },
+      { url: "/logo.webp", type: "image/webp" },
+      { url: "/logo.webp", type: "image/webp" },
     ],
   },
   openGraph: {
@@ -73,10 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html
-      lang="en-NG"
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
-    >
+    <html lang="en-NG" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         <script
           type="application/ld+json"
