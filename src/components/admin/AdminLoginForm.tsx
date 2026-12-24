@@ -3,7 +3,13 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowLeft, Lock, ShieldCheck } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  Lock,
+  ShieldCheck,
+  LoaderCircle,
+} from "lucide-react";
 import { adminFetch } from "@/lib/admin-client";
 import { signInWithGoogle } from "@/lib/firebase";
 
@@ -103,7 +109,9 @@ export default function AdminLoginForm({
             NUCFRLANMPE
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold text-forest">
-            {needsSetup ? "Set Up Administrator Access" : "Admin Dashboard Sign In"}
+            {needsSetup
+              ? "Set Up Administrator Access"
+              : "Admin Dashboard Sign In"}
           </h1>
           <p className="mt-1.5 text-sm text-muted">
             {needsSetup
@@ -129,9 +137,9 @@ export default function AdminLoginForm({
                 <div className="mb-5 flex items-start gap-2.5 rounded-control border border-union/25 bg-mist px-3.5 py-3 text-xs leading-5 text-forest">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-union" />
                   <span>
-                    First-run setup is open once. After the Super Admin account is
-                    created, this screen locks permanently and new officials can
-                    only join by invitation.
+                    First-run setup is open once. After the Super Admin account
+                    is created, this screen locks permanently and new officials
+                    can only join by invitation.
                   </span>
                 </div>
               ) : null}
@@ -209,11 +217,15 @@ export default function AdminLoginForm({
                     type="password"
                     required
                     minLength={needsSetup ? 10 : 1}
-                    autoComplete={needsSetup ? "new-password" : "current-password"}
+                    autoComplete={
+                      needsSetup ? "new-password" : "current-password"
+                    }
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={
-                      needsSetup ? "Minimum 10 characters" : "Enter your password"
+                      needsSetup
+                        ? "Minimum 10 characters"
+                        : "Enter your password"
                     }
                     className="w-full rounded-control border border-rule bg-white px-3.5 py-2.5 text-sm text-ink focus:border-union focus:outline-none"
                   />
@@ -224,7 +236,12 @@ export default function AdminLoginForm({
                   disabled={submitting || googleBusy}
                   className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-union px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Lock className="h-4 w-4" />
+                  {submitting ? (
+                    <LoaderCircle className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Lock className="h-4 w-4" />
+                  )}
+
                   {submitting
                     ? needsSetup
                       ? "Creating Super Admin..."

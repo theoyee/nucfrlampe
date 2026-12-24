@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { ensureDatabaseSeeded } from "@/db/bootstrap";
+// import { ensureDatabaseSeeded } from "@/db/bootstrap";
 import { users } from "@/db/schema";
 import {
   buildSessionCookieHeader,
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    await ensureDatabaseSeeded();
+    // await ensureDatabaseSeeded();
     const body = await req.json().catch(() => null);
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
@@ -77,7 +77,10 @@ export async function POST(req: Request) {
         action: "auth.login_failed",
         entityType: "auth",
         summary: `Failed sign-in attempt for ${email}`,
-        metadata: { reason: user?.status === "suspended" ? "suspended" : "invalid_credentials" },
+        metadata: {
+          reason:
+            user?.status === "suspended" ? "suspended" : "invalid_credentials",
+        },
         ipAddress: ip,
       });
       return NextResponse.json(
@@ -124,9 +127,15 @@ export async function POST(req: Request) {
     });
 
     const response = NextResponse.json({ user: admin });
-    response.headers.set("Set-Cookie", buildSessionCookieHeader(session.rawToken));
+    response.headers.set(
+      "Set-Cookie",
+      buildSessionCookieHeader(session.rawToken),
+    );
     return response;
   } catch (err) {
-    return handleApiError(err, "Unable to sign in right now. Please try again.");
+    return handleApiError(
+      err,
+      "Unable to sign in right now. Please try again.",
+    );
   }
 }

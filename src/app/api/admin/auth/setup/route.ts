@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { ensureDatabaseSeeded } from "@/db/bootstrap";
+// import { ensureDatabaseSeeded } from "@/db/bootstrap";
 import { roles, userRoles, users } from "@/db/schema";
 import {
   buildSessionCookieHeader,
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
 
     let name = "";
     let email = "";
@@ -78,7 +78,9 @@ export async function POST(req: Request) {
     }
 
     const result = await db.transaction(async (tx) => {
-      await tx.execute(sql`SELECT pg_advisory_xact_lock(${SETUP_ADVISORY_LOCK_KEY})`);
+      await tx.execute(
+        sql`SELECT pg_advisory_xact_lock(${SETUP_ADVISORY_LOCK_KEY})`,
+      );
 
       const existingSuperAdmins = await tx
         .select({ id: users.id })
@@ -172,9 +174,15 @@ export async function POST(req: Request) {
     });
 
     const response = NextResponse.json({ user: admin }, { status: 201 });
-    response.headers.set("Set-Cookie", buildSessionCookieHeader(session.rawToken));
+    response.headers.set(
+      "Set-Cookie",
+      buildSessionCookieHeader(session.rawToken),
+    );
     return response;
   } catch (err) {
-    return handleApiError(err, "Failed to complete initial administrator setup.");
+    return handleApiError(
+      err,
+      "Failed to complete initial administrator setup.",
+    );
   }
 }

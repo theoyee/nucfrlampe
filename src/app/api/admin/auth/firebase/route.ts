@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { ensureDatabaseSeeded } from "@/db/bootstrap";
+// import { ensureDatabaseSeeded } from "@/db/bootstrap";
 import { users } from "@/db/schema";
 import {
   buildSessionCookieHeader,
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const idToken = authHeader.slice("Bearer ".length).trim();
     const decoded = await adminAuth.verifyIdToken(idToken);
     if (!decoded.email || !decoded.email_verified) {
@@ -45,14 +45,24 @@ export async function POST(req: Request) {
     const ip = getRequestIp(req);
 
     let [user] = await db
-      .select({ id: users.id, email: users.email, uid: users.uid, status: users.status })
+      .select({
+        id: users.id,
+        email: users.email,
+        uid: users.uid,
+        status: users.status,
+      })
       .from(users)
       .where(eq(users.uid, decoded.uid))
       .limit(1);
 
     if (!user) {
       const [byEmail] = await db
-        .select({ id: users.id, email: users.email, uid: users.uid, status: users.status })
+        .select({
+          id: users.id,
+          email: users.email,
+          uid: users.uid,
+          status: users.status,
+        })
         .from(users)
         .where(eq(users.email, email))
         .limit(1);
@@ -78,7 +88,10 @@ export async function POST(req: Request) {
 
     if (user.status !== "active") {
       return NextResponse.json(
-        { error: "This administrator account is currently suspended or inactive." },
+        {
+          error:
+            "This administrator account is currently suspended or inactive.",
+        },
         { status: 403 },
       );
     }
@@ -103,7 +116,10 @@ export async function POST(req: Request) {
     });
 
     const response = NextResponse.json({ user: admin });
-    response.headers.set("Set-Cookie", buildSessionCookieHeader(session.rawToken));
+    response.headers.set(
+      "Set-Cookie",
+      buildSessionCookieHeader(session.rawToken),
+    );
     return response;
   } catch (err) {
     return handleApiError(err, "Google sign-in could not be verified.");

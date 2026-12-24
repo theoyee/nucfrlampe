@@ -11,7 +11,7 @@ import {
   userRoles,
   users,
 } from "../db/schema.ts";
-import { ensureDatabaseSeeded } from "../db/bootstrap.ts";
+// import { ensureDatabaseSeeded } from "../db/bootstrap.ts";
 import { adminAuth } from "./firebase-admin.ts";
 import { generateOpaqueToken, hashToken } from "./crypto.ts";
 
@@ -128,7 +128,7 @@ export async function recordLoginAttempt(
 }
 
 export async function hasSuperAdmin(): Promise<boolean> {
-  await ensureDatabaseSeeded();
+  //await ensureDatabaseSeeded();
   const rows = await db
     .select({ id: users.id })
     .from(users)
@@ -195,7 +195,9 @@ export async function loadAdminProfile(
   );
 
   if (assignedRoles.some((r) => r.slug === "super_admin")) {
-    const allPerms = await db.select({ key: permissions.key }).from(permissions);
+    const allPerms = await db
+      .select({ key: permissions.key })
+      .from(permissions);
     for (const p of allPerms) permSet.add(p.key);
   }
 
@@ -212,14 +214,18 @@ export async function loadAdminProfile(
 }
 
 export async function getAdminFromSessionCookie(): Promise<AuthenticatedAdmin | null> {
-  await ensureDatabaseSeeded();
+  //await ensureDatabaseSeeded();
   const store = await cookies();
   const rawToken = store.get(SESSION_COOKIE_NAME)?.value;
   if (!rawToken) return null;
 
   const tokenHash = hashToken(rawToken);
   const [session] = await db
-    .select({ id: sessions.id, userId: sessions.userId, expiresAt: sessions.expiresAt })
+    .select({
+      id: sessions.id,
+      userId: sessions.userId,
+      expiresAt: sessions.expiresAt,
+    })
     .from(sessions)
     .where(
       and(
@@ -237,7 +243,7 @@ export async function getAdminFromSessionCookie(): Promise<AuthenticatedAdmin | 
 export async function getAdminFromRequest(
   req: Request,
 ): Promise<AuthenticatedAdmin | null> {
-  await ensureDatabaseSeeded();
+  //await ensureDatabaseSeeded();
 
   const authHeader = req.headers.get("authorization");
   if (authHeader?.startsWith("Bearer ")) {
@@ -288,7 +294,11 @@ export async function getAdminFromRequest(
 
   const tokenHash = hashToken(rawToken);
   const [session] = await db
-    .select({ id: sessions.id, userId: sessions.userId, expiresAt: sessions.expiresAt })
+    .select({
+      id: sessions.id,
+      userId: sessions.userId,
+      expiresAt: sessions.expiresAt,
+    })
     .from(sessions)
     .where(
       and(

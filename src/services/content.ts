@@ -15,7 +15,7 @@ import {
   unionStats,
 } from "@/data/site";
 import { db, isDatabaseConfigured } from "@/db";
-import { ensureDatabaseSeeded } from "@/db/bootstrap";
+// import { ensureDatabaseSeeded } from "@/db/bootstrap";
 import {
   articleCategories,
   articles as articlesTable,
@@ -109,7 +109,7 @@ export async function getNavigation(): Promise<NavItem[]> {
 export async function getHeroSlides(): Promise<HeroSlide[]> {
   if (!isDatabaseConfigured()) return heroSlides;
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const rows = await db
       .select()
       .from(slidesTable)
@@ -157,7 +157,7 @@ export async function getAimsAndObjectives(): Promise<AimObjective[]> {
 export async function getSectors(): Promise<Sector[]> {
   if (!isDatabaseConfigured()) return sectors;
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const rows = await db
       .select()
       .from(sectorsTable)
@@ -193,7 +193,7 @@ export async function getSectorBySlug(slug: string): Promise<Sector | null> {
     return sectors.find((item) => item.slug === slug) ?? null;
   }
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const [row] = await db
       .select()
       .from(sectorsTable)
@@ -230,7 +230,7 @@ export async function getSectorBySlug(slug: string): Promise<Sector | null> {
 export async function getLeadership(): Promise<LeadershipMember[]> {
   if (!isDatabaseConfigured()) return leadershipMembers;
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const rows = await db
       .select()
       .from(leadershipTable)
@@ -269,7 +269,7 @@ export async function getAffiliations(): Promise<Affiliation[]> {
 export async function getNotices(): Promise<NoticeItem[]> {
   if (!isDatabaseConfigured()) return notices;
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const rows = await db
       .select()
       .from(resourcesTable)
@@ -296,7 +296,7 @@ export async function getNotices(): Promise<NoticeItem[]> {
 export async function getPublishedBranches(): Promise<PublicBranch[]> {
   if (!isDatabaseConfigured()) return [];
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const rows = await db
       .select({
         id: branchesTable.id,
@@ -332,7 +332,7 @@ export async function getNewsCategories(): Promise<NewsCategory[]> {
 export async function getNewsArticles(): Promise<NewsArticle[]> {
   if (!isDatabaseConfigured()) return newsArticles;
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const now = new Date();
     const rows = await db
       .select({
@@ -371,7 +371,11 @@ export async function getNewsArticles(): Promise<NewsArticle[]> {
       category: normalizeCategory(row.categoryName),
       title: row.title,
       excerpt: row.excerpt,
-      date: formatPublicDate(row.publishedLabel, row.publishedAt, "Pending date"),
+      date: formatPublicDate(
+        row.publishedLabel,
+        row.publishedAt,
+        "Pending date",
+      ),
       author: row.authorName,
       image: row.featuredImageUrl || "/union-news.webp",
       featured: row.isFeatured,
@@ -391,7 +395,7 @@ export async function getNewsArticleBySlug(
     return newsArticles.find((article) => article.slug === slug) ?? null;
   }
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const now = new Date();
     const visibilityFilter = options?.allowDraftPreview
       ? isNull(articlesTable.deletedAt)
@@ -434,7 +438,11 @@ export async function getNewsArticleBySlug(
       category: normalizeCategory(row.categoryName),
       title: row.title,
       excerpt: row.excerpt,
-      date: formatPublicDate(row.publishedLabel, row.publishedAt, "Pending date"),
+      date: formatPublicDate(
+        row.publishedLabel,
+        row.publishedAt,
+        "Pending date",
+      ),
       author: row.authorName,
       image: row.featuredImageUrl || "/union-news.webp",
       featured: row.isFeatured,
@@ -450,7 +458,7 @@ export async function getNewsArticleBySlug(
 export async function getSiteSettingsMap(): Promise<Record<string, string>> {
   if (!isDatabaseConfigured()) return {};
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const rows = await db
       .select({ key: siteSettingsTable.key, value: siteSettingsTable.value })
       .from(siteSettingsTable);

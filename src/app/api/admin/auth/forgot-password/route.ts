@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { ensureDatabaseSeeded } from "@/db/bootstrap";
+// import { ensureDatabaseSeeded } from "@/db/bootstrap";
 import { passwordResetTokens, users } from "@/db/schema";
 import { generateOpaqueToken, hashToken } from "@/lib/crypto";
-import { escapeHtml, isEmailConfigured, sendTransactionalEmail } from "@/lib/email";
+import {
+  escapeHtml,
+  isEmailConfigured,
+  sendTransactionalEmail,
+} from "@/lib/email";
 import { getRequestIp, verifyCsrfOrigin } from "@/lib/auth";
 import { logActivity } from "@/lib/activity";
 import { forgotPasswordSchema } from "@/lib/validators";
@@ -19,7 +23,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const body = await req.json().catch(() => null);
     const parsed = forgotPasswordSchema.safeParse(body);
     if (!parsed.success) {
@@ -43,7 +47,12 @@ export async function POST(req: Request) {
 
     const email = parsed.data.email.toLowerCase();
     const [user] = await db
-      .select({ id: users.id, name: users.name, email: users.email, status: users.status })
+      .select({
+        id: users.id,
+        name: users.name,
+        email: users.email,
+        status: users.status,
+      })
       .from(users)
       .where(eq(users.email, email))
       .limit(1);

@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { db } from "@/db";
-import { ensureDatabaseSeeded } from "@/db/bootstrap";
+// import { ensureDatabaseSeeded } from "@/db/bootstrap";
 import { passwordResetTokens, users } from "@/db/schema";
 import { hashPassword, hashToken } from "@/lib/crypto";
-import { getRequestIp, revokeAllUserSessions, verifyCsrfOrigin } from "@/lib/auth";
+import {
+  getRequestIp,
+  revokeAllUserSessions,
+  verifyCsrfOrigin,
+} from "@/lib/auth";
 import { logActivity } from "@/lib/activity";
 import { resetPasswordSchema } from "@/lib/validators";
 import { handleApiError } from "@/lib/admin-api";
@@ -18,7 +22,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const body = await req.json().catch(() => null);
     const parsed = resetPasswordSchema.safeParse(body);
     if (!parsed.success) {
@@ -95,7 +99,8 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       ok: true,
-      message: "Your password has been updated. Please sign in with your new password.",
+      message:
+        "Your password has been updated. Please sign in with your new password.",
     });
   } catch (err) {
     return handleApiError(err, "Unable to reset password.");

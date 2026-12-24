@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, eq, gt, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { ensureDatabaseSeeded } from "@/db/bootstrap";
+// import { ensureDatabaseSeeded } from "@/db/bootstrap";
 import {
   invitations,
   permissions,
@@ -24,7 +24,7 @@ import { handleApiError, safeJsonParse } from "@/lib/admin-api";
 
 export async function GET(req: Request) {
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const { searchParams } = new URL(req.url);
     const token = searchParams.get("token")?.trim() || "";
     if (token.length < 20) {
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    await ensureDatabaseSeeded();
+    //await ensureDatabaseSeeded();
     const body = await req.json().catch(() => null);
     const parsed = acceptInviteSchema.safeParse(body);
     if (!parsed.success) {
